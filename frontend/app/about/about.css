@@ -1,0 +1,171 @@
+/* about.css */
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4.5rem 1.75rem;
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.intro-section h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.intro-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.mission-vision-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    justify-content: space-between;
+}
+
+.mission, .vision {
+    flex: 1;
+    min-width: 250px;
+    padding: 1.5rem;
+    background-color: rgba(234,234,234,0.4);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.dark .mission, .dark .vision {
+    background-color: rgba(200,200,200,0.2);
+}
+
+.dark .mission h2, .dark .vision h2 {
+    color: rgba(225, 220, 220, 0.78);
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.55);
+}
+
+.mission h2, .vision h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.mission p, .vision p {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.dark .mission p, .dark .vision p {
+    color: rgba(207, 204, 204, 0.78);
+    text-shadow: 0 3px 4px rgba(31, 27, 27, 0.85);
+}
+
+.team-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    display: none;
+}
+
+.team-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.team-members {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.team-member {
+    text-align: center;
+    max-width: 200px;
+}
+
+.team-member img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+}
+
+.team-member h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.team-member p {
+    font-size: 0.9rem;
+}
+
+.call-to-action-section {
+    text-align: center;
+    margin-top: 3rem;
+    background-color: #e3e3e4;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.dark .call-to-action-section {
+    background-color: rgba(20,20,20,0.48);
+}
+
+.call-to-action-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.call-to-action-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.cta-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: azure;
+}
+
+@media (max-width: 768px) {
+    .mission-vision-section {
+        flex-direction: column;
+    }
+
+    .team-members {
+        flex-direction: column;
+    }
+
+    .about-container {
+        padding: 1rem 2rem;
+    }
+
+    .base-runner {
+        margin: 0 1rem;
+    }
+}
+
+.base-runner {
+    margin: 3.5rem;
+}
+
+.call-to-action-section small a {
+    color:#141313;
+}
+.dark .call-to-action-section small a {
+    color:#cdcdcd;
+}

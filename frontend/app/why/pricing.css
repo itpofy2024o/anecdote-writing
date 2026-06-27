@@ -1,0 +1,409 @@
+.page {
+  padding: 20px;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 30px;
+  margin-top: 5rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+}
+
+.header p {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.dark .header p {
+  color: floralwhite;
+}
+
+.tooltip {
+  border: 3px #dadada solid;
+  background-color:#f4f4f4;
+}
+
+.dark .tooltip {
+  border: 3px #000000 solid;
+  background-color:#353535;
+}
+
+.toggle-assistance {
+  display: flex;
+  margin-top: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.toggle-assistance button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #f1f1f1;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 0 5px;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-assistance button.active {
+  background-color: #1d1d1d;
+  color: white;
+}
+
+.toggle-assistance button.inactive {
+  background-color: #f0ebdd;
+  color: grey;
+  font-weight: bold;
+}
+
+.toggle-assistance button:hover {
+  background-color: #080808;
+  color: white;
+  font-weight: bold;
+}
+
+.dark .toggle-assistance button.active {
+  background-color: #eeeeee;
+  color: rgb(11, 11, 11);
+}
+
+.dark .toggle-assistance button.inactive {
+  background-color: #b3afa4;
+  color: rgb(75, 74, 74);
+  font-weight: bold;
+}
+
+.dark .toggle-assistance button:hover {
+  background-color: #ffffff;
+  color: rgb(18, 18, 18);
+  font-weight: bold;
+}
+
+.cards {
+  display: grid;
+  gap: 26px;
+  margin-bottom: 44px;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  padding: 31px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(212, 212, 212, 0.676);
+  box-shadow: 0px 10px 10px 0px rgba(112, 112, 112, 0.676);
+}
+
+.dark .card {
+  background-color: rgba(34, 33, 33, 0.676);
+  box-shadow: 0px 5px 5px 0px rgba(171, 167, 167, 0.676);
+}
+
+.dark .card:hover, .dark .card:active {
+  box-shadow: 0px 10px 10px 0px rgba(191, 190, 190, 0.676);
+  background-color: rgba(26, 25, 25, 0.871);
+}
+
+.card:hover,.card:active {
+  box-shadow: 0px 10px 10px 0px rgba(70, 70, 70, 0.676);
+  background-color: rgba(229, 229, 229, 0.79);
+}
+
+.card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.card .price {
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom:8px;
+}
+
+.card ul li {
+  text-align: start;
+  margin: 10px;
+  padding: 0px 5px;
+  font-weight: 500;
+  font-style: italic;
+  font-size:small;
+}
+
+.card button {
+  margin-top: auto;
+  align-self: center;
+  padding: 10px 20px;
+  border: none;
+  width: 18rem;
+  border-radius: 0.35rem;
+  background-color: #1d1d1c;
+  color: rgb(222, 225, 222);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .card button {
+  background-color: #e4e8e6;
+  color: rgb(36, 38, 38);
+}
+
+.card button strong {
+  color: rgb(234, 232, 232);
+}
+
+.dark .card button strong {
+  color: rgb(40, 39, 39);
+}
+
+.card button:hover {
+  background-color: #0b0b0b;
+}
+
+.dark .card button:hover {
+  background-color: #eceeec;
+}
+
+.popular:hover {
+  background-color: rgba(243, 243, 243, 0.886);
+}
+
+.dark .popular:hover {
+  background-color: rgba(0, 0, 0, 0.781);
+}
+
+.comparison-table table {
+  width: 100%;
+  border:none;
+}
+
+.comparison-table table td:first-child {
+  text-align: left;
+  width: 20%;
+}
+
+.comparison-table h2 {
+  margin-bottom: 1.2rem;
+  font-weight:800;
+}
+
+.comparison-table th, .comparison-table td {
+  padding: 15px;
+  border: none;
+  border-radius: 5px;
+}
+
+.dark .comparison-table th {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.comparison-table th {
+  background-color: transparent;
+}
+
+.comparison-table td {
+  text-align: center;
+}
+
+.dark .comparison-table td small {
+  color: #d4d4d4;
+}
+
+.comparison-table td small {
+  color: #787878;
+}
+
+.comparison-mobile-view { 
+  display: block;
+  margin-bottom: 2.2rem;
+}
+
+.plan-selector {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.plan-selector button {
+  padding: 15px;
+  margin: 0 10px;
+  border: none;
+  font-weight: 700;
+  border-radius: 13px;
+  color: black;
+  cursor: pointer;
+  background-color: #dcdcdc;
+  transition: background-color 0.3s ease;
+}
+
+.dark .plan-selector button {
+  background-color: #080808;
+  color:white;
+}
+
+.plan-selector button.active {
+  background-color: #181818;
+  color: white;
+}
+
+.dark .plan-selector button.active {
+  background-color: #dedfe0;
+  color: black;
+}
+
+.plan-details {
+  border: none;
+  padding: 20px;
+  background-color: transparent;
+  border-radius: 15px;
+  margin:0rem 2.5rem;
+}
+
+.dark .plan-details {
+  background-color: transparent;
+  border: none;
+}
+
+.plan-details h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.plan-details table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.plan-details td {
+  padding: 12px 15px;
+  background-color: rgba(219, 219, 219, 0.5);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.plan-details td:first-child {
+  text-align: left;
+  font-weight: 500;
+  width: 60%;
+}
+
+.plan-details td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.plan-details tr {
+  transition: all 0.3s ease;
+}
+
+.plan-details tr:hover {
+  background-color: rgba(165, 165, 165, 0.8);
+  transform: scale(1.02);
+}
+
+.plan-details tr:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.divider {
+  border-top: 1.618px solid;
+  width: 100%;
+}
+
+.trait-name {
+  align-self: center;
+}
+
+@media (min-width: 1200px) {
+  .cards {
+    margin-left: 5rem;
+    margin-right: 5rem;
+  }
+
+  .comparison-table {
+    margin-right: 5rem;
+    margin-left: 5rem;
+  }
+}
+
+@media (min-width: 1445px) {
+  .cards {
+    margin-left: 12rem;
+    margin-right: 12rem;
+  }
+
+  .comparison-table {
+    margin-left: 12rem;
+    margin-right: 12rem;
+  }
+}
+
+@media (min-width:900px) {
+  .cards {
+    margin-left: 3.5rem;
+    margin-right: 3.5rem;
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media (min-width:1150px) {
+  .cards {
+    margin-left: 4rem;
+    margin-right: 4rem;
+    grid-template-columns: repeat(2,minmax(480px,1fr));
+  }
+}
+
+@media (min-width:1550px) {
+  .cards {
+    margin-left: 4.5rem;
+    margin-right: 4.5rem;
+    grid-template-columns: repeat(4,minmax(480px,1fr));
+    overflow-x: scroll;
+    scrollbar-width: 5px;
+  }
+}
+
+@media (max-width: 933px) {
+  .pricing-header h1 {
+    font-size: 2rem;
+  }
+
+  .pricing-header p {
+    font-size: 1rem;
+  }
+
+  .header {
+    margin-top: 0rem;
+  }
+
+  .card h1 {
+    font-size: 1.5rem;
+  }
+
+  .card .price {
+    font-size: 1.3rem;
+  }
+}
+
+/* @media (max-width:850px) {
+  .plan-details {
+    margin:0rem 0.5rem;
+  }
+} */

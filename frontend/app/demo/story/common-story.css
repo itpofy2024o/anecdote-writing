@@ -1,0 +1,57 @@
+.mainContent {
+    padding: 8rem;
+    font-family: "Arial", sans-serif;
+    line-height: 1.6;
+}
+
+@media (max-width:930px) {
+    .mainContent {
+        padding: 3.5rem;
+    }
+}
+
+.mainContent h1,
+.mainContent h2,
+.mainContent h3 {
+    color: #aeadad;
+    font-family: "Georgia", serif;
+}
+
+.mainContent h1 {
+    font-size: 2rem;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 0.5rem;
+}
+
+.mainContent hr {
+    margin: 1rem 0rem;
+}
+
+.mainContent h2 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.mainContent strong {
+    font-weight: bold;
+}
+
+.mainContent blockquote {
+    font-style: italic;
+    color: #555;
+    text-align: center;
+    border-left: 4px solid #ccc;
+    padding-left: 1rem;
+    margin: 1rem 0;
+}
+
+.mainContent code {
+    background-color: #f4f4f4;
+    padding: 0.2rem 0.4rem;
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+}
+
+.mainContent p {
+    margin-bottom: 1rem;
+}

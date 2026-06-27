@@ -1,0 +1,231 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model security {
+  id         Int      @id @default(autoincrement())
+  answer     String
+  user       user     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int
+  questionId Int
+  question   question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model question {
+  id       Int        @id @default(autoincrement())
+  question String
+  security security[]
+}
+
+model user {
+  id              Int            @id @default(autoincrement())
+  display         String         @unique @db.VarChar(110)
+  username        String         @unique @db.VarChar(88)
+  introduction    String         @default("") @db.VarChar(230) // can edit
+  password        String         @db.VarChar(99)
+  stories         story[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  totpSecret      String?        @db.TinyText
+  totpEnabled     Boolean        @default(false)
+  subscriptionId  Int?
+  contact         String?        @db.VarChar(130) // can edit
+  contactOn       Boolean        @default(false)
+  security        security[] // 3 to 5
+  subscription    subscription[]
+  purchase        purchase[]
+  lastViewFiction String? // max 100
+  realname        String?
+  selfie          String?
+  idCard          String?
+  kycVerified     Boolean        @default(false) // True if KYC is complete
+  kycSubmittedAt  DateTime? // When KYC was submitted
+  kycVerifiedAt   DateTime? // When KYC was verified
+  cryptoAddress   String?
+  admin           Boolean        @default(false)
+  story_unlock    story_unlock[]
+}
+
+model subscription {
+  id                 Int                 @id @default(autoincrement())
+  status             subscription_status
+  startDateThisRound DateTime            @default(now())
+  endDateThisRound   DateTime
+  paymentMethod      payment_method
+  updatedAt          DateTime            @updatedAt
+  createdAt          DateTime            @default(now())
+  planChosen         plan                @relation(fields: [planId], references: [id])
+  planId             Int
+  autorenew          Boolean             @default(false) // no auto for crypto
+  mode               duration_type
+  userId             Int
+  user               user                @relation(fields: [userId], references: [id]) // Add relation
+  preColLim          Int                 @default(0)
+  ownColLim          Int?                @default(0)
+  ownWdLim           Int                 @default(0)
+  refunded           Boolean             @default(false)
+  paymentstatus      purchase_status     @default(completed)
+}
+
+model plan {
+  id             Int            @id @default(autoincrement())
+  name           String         @db.VarChar(120)
+  price          Float
+  subscription   subscription[]
+  preColLim      Int // 0
+  preColUp       Float // 10
+  ownColLim      Int? // 1
+  ownColUp       Float // 2
+  ownWdLim       Int // 10000
+  ownWdUp        Float // 4
+}
+
+model purchase {
+  id           Int             @id @default(autoincrement())
+  amount       Float // Total paid (x)
+  platformCut  Float
+  sellerCut    Float
+  purchaseType purchase_type
+  storyId      Int? // For fiction
+  userId       Int // Buyer
+  createdAt    DateTime        @default(now())
+  story        story?          @relation(fields: [storyId], references: [id])
+  user         user            @relation(fields: [userId], references: [id])
+  status       purchase_status @default(completed)
+  method       payment_method
+  txAddress    String? // if crypto
+  stripe       String? // stripe link
+  fmv          Float? // fmv of usd at the moment of charging if value not in usd
+}
+
+enum purchase_type {
+  TIME_UNLOCK // Fiction: 95% author, 5% platform
+  PERM_UNLOCK // Fiction: 90% author, 10% platform
+}
+
+model writing {
+  id           Int            @id @default(autoincrement())
+  title        String         @db.VarChar(80)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  text         String         @db.LongText
+  story        story          @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  storyId      Int
+  live         Boolean        @default(false)
+  wordCount    Int            @default(0)
+  writing_view writing_view[]
+  labels       label[]        @relation("note_labels")
+  free         Boolean        @default(true)
+
+  @@unique([storyId, title])
+}
+
+model writing_view {
+  id        Int      @id @default(autoincrement())
+  writingId Int
+  finger    String   @db.LongText
+  updated   DateTime @updatedAt
+  focused   Int      @default(0) // maybe current watching
+  writing   writing  @relation(fields: [writingId], references: [id], onDelete: Cascade)
+}
+
+model story_unlock {
+  id         Int         @id @default(autoincrement())
+  active     Boolean     @default(true)
+  userId     Int // renter or buyer
+  unlockType unlock_type
+  storyId    Int
+  createdAt  DateTime    @default(now())
+  expiresAt  DateTime? // time limited 365ds; perm null
+  story      story       @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user       user        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, storyId]) // Ensures one unlock record per user per story
+}
+
+enum unlock_type {
+  TIME_LIMITED
+  PERMANENT
+}
+
+model story {
+  id            Int             @id @default(autoincrement())
+  title         String          @unique @db.VarChar(105)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  description   String          @db.VarChar(220)
+  chapters      writing[]
+  author        user            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        Int
+  twLim         Int
+  labels        label[]         @relation("collection_labels")
+  genre         genre_type?
+  story_emotion story_emotion[]
+  numFree       Int             @default(0)
+  requireFree   Int             @default(3)
+  story_unlock  story_unlock[]
+  purchase      purchase[]
+}
+
+model story_emotion {
+  id          Int      @id @default(autoincrement())
+  storyId     Int
+  like        String?  @db.LongText
+  indifferent String?  @db.LongText
+  updated     DateTime @updatedAt
+  story       story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+}
+
+model label {
+  id      Int       @id @default(autoincrement())
+  name    String    @unique @db.VarChar(80)
+  fiction story[]   @relation("collection_labels")
+  chapter writing[] @relation("note_labels")
+}
+
+enum subscription_status {
+  active
+  expired
+  cancelled
+}
+
+enum payment_method {
+  visa
+  paypal
+  crypto
+}
+
+enum duration_type {
+  monthly
+  forever
+  annual
+}
+
+enum genre_type {
+  romance
+  scifi
+  philosophy
+  political
+  mythical
+  poetry
+  drama
+  utopian
+  dystopian
+  fable
+  tragedy
+  comedy
+  thriller
+  non_fiction
+}
+
+enum purchase_status {
+  pending
+  completed
+  refunded
+  failed // cancelled
+}
